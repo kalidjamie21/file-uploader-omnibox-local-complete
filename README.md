@@ -78,6 +78,20 @@ npx prisma studio --config prisma7.config.ts
 
 Stop the Studio process with `Ctrl+C`.
 
+## Deploy to Render
+
+The repository includes a `render.yaml` Blueprint for an Express web service and a PostgreSQL database.
+
+1. Push the project to a GitHub repository.
+2. In Render, choose **New + → Blueprint** and connect that repository.
+3. Review the `omnibox` web service and `omnibox-db` database, then create the Blueprint.
+4. Render builds the Prisma Client and Tailwind CSS, applies the checked-in migrations, and starts the app. It generates `SESSION_SECRET` and connects the app to the Blueprint database.
+5. Open the service’s `onrender.com` URL after the deploy succeeds.
+
+The Blueprint uses Render’s free web service and free PostgreSQL plan for a low-cost project deployment. Render’s free PostgreSQL databases expire 30 days after creation; upgrade the database or choose a longer-term PostgreSQL provider if you need to keep its data. The free web service also has an ephemeral filesystem, so locally uploaded files can disappear after a restart or deploy. This project will move uploads to Supabase Storage in the next step.
+
+If you already have a production PostgreSQL database you want to keep, edit the Blueprint to use that database connection instead of creating `omnibox-db`. Never commit its connection string; set it as the Render service’s `DATABASE_URL` environment variable.
+
 ## Current file storage
 
 Uploaded files are currently saved in the local `uploads/` directory. The database stores each file’s metadata and storage key. This is suitable for local development, but local files may not persist on hosting platforms that use ephemeral filesystems. Configure persistent storage or move uploads to a cloud storage service before relying on deployed uploads.

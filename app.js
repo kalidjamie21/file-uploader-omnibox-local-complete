@@ -14,6 +14,14 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const app = express();
 
+// Render terminates HTTPS at its proxy; trust it so Express sees the original protocol.
+app.set("trust proxy", 1);
+
+const sessionSecret = process.env.SESSION_SECRET;
+if (process.env.NODE_ENV === "production" && !sessionSecret) {
+  throw new Error("SESSION_SECRET must be set in production.");
+}
+
 app.set("views", path.join(__dirname, "views"));
 app.set("view engine", "ejs");
 app.use(express.static(path.join(__dirname, "public")));
@@ -22,9 +30,12 @@ app.use(express.urlencoded({ extended: false }));
 app.use(
   expressSession({
     cookie: {
-     maxAge: 7 * 24 * 60 * 60 * 1000 // ms
+      maxAge: 7 * 24 * 60 * 60 * 1000, // ms
+      httpOnly: true,
+      sameSite: "lax",
+      secure: process.env.NODE_ENV === "production",
     },
-    secret: process.env.SESSION_SECRET || "omnibox-local-development-secret-change-before-deploying",
+    secret: sessionSecret || "omnibox-local-development-secret-change-before-deploying",
     resave: true,
     saveUninitialized: true,
     store: new PrismaSessionStore(

@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: omnibox
+    runtime: node
+    plan: free
+    region: oregon
+    buildCommand: npm ci && npx prisma generate --config prisma7.config.ts && npm run build:css && npx prisma migrate deploy --config prisma7.config.ts
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: omnibox-db
+          property: connectionString
+      - key: SESSION_SECRET
+        generateValue: true
+
+databases:
+  - name: omnibox-db
+    databaseName: omnibox
+    user: omnibox
+    plan: free
+    region: oregon
