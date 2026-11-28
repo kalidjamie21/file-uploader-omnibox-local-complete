@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#faf7f2" />
+    <meta name="description" content="Create an OmniBox account to upload and organize files." />
+    <title>Create your account — OmniBox</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  </head>
+  <body class="min-h-screen bg-paper text-ink antialiased selection:bg-orange-200">
+    <header class="mx-auto flex max-w-7xl items-center justify-between px-6 py-5 lg:px-10">
+      <a href="/" class="flex items-center gap-3" aria-label="OmniBox home">
+        <span class="grid h-10 w-10 place-items-center rounded-2xl bg-accent text-white shadow-lg shadow-orange-950/15">
+          <svg viewBox="0 0 24 24" fill="none" class="h-6 w-6" aria-hidden="true">
+            <path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5v-9Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" />
+            <path d="m4.5 7.8 7.5 4.4 7.5-4.4M12 12.3V20" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" />
+          </svg>
+        </span>
+        <span class="text-xl font-extrabold tracking-tight">OmniBox</span>
+      </a>
+      <p class="text-sm text-ink/60">Already have an account? <a href="/login" class="ml-1 font-bold text-accent hover:underline">Log in</a></p>
+    </header>
+
+    <main class="relative mx-auto grid max-w-7xl items-center gap-12 px-6 pb-16 pt-8 lg:min-h-[calc(100vh-88px)] lg:grid-cols-[1fr_.9fr] lg:px-10 lg:py-12">
+      <div class="pointer-events-none absolute -left-24 top-16 h-72 w-72 rounded-full bg-orange-200/35 blur-3xl"></div>
+      <section class="relative hidden max-w-xl lg:block">
+        <span class="inline-flex items-center gap-2 rounded-full border border-accent/10 bg-white/70 px-3.5 py-2 text-xs font-semibold text-accent shadow-sm">
+          <span class="h-2 w-2 rounded-full bg-orange-600"></span>
+          Create an account
+        </span>
+        <h1 class="mt-7 text-5xl font-extrabold leading-[1.08] tracking-[-.055em] xl:text-6xl">Keep files and folders <span class="text-accent">in one place.</span></h1>
+        <p class="mt-6 max-w-md text-lg leading-8 text-ink/65">Create an account to upload files, organize them into folders, and share access when needed.</p>
+
+        <div class="mt-10 space-y-4">
+          <div class="flex items-center gap-4 rounded-2xl border border-white bg-white/70 p-4 shadow-sm">
+            <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[#f7e9df] text-accent">
+              <svg viewBox="0 0 24 24" fill="none" class="h-5 w-5" aria-hidden="true"><path d="M3.5 7.5A1.5 1.5 0 0 1 5 6h5l2 2h7a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 19H5a1.5 1.5 0 0 1-1.5-1.5v-10Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M3.5 10h17" stroke="currentColor" stroke-width="1.6"/></svg>
+            </span>
+            <div><p class="text-sm font-bold">Organize with folders</p><p class="mt-1 text-xs text-ink/55">Group related files together.</p></div>
+          </div>
+          <div class="flex items-center gap-4 rounded-2xl border border-white bg-white/70 p-4 shadow-sm">
+            <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[#e8eef5] text-[#294b70]">
+              <svg viewBox="0 0 24 24" fill="none" class="h-5 w-5" aria-hidden="true"><path d="M12 3.5 19 6v5.5c0 4.1-2.8 7.5-7 9-4.2-1.5-7-4.9-7-9V6l7-2.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <div><p class="text-sm font-bold">Time-limited links</p><p class="mt-1 text-xs text-ink/55">Choose when a shared folder link expires.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="relative mx-auto w-full max-w-xl">
+        <div class="absolute -right-5 -top-5 h-28 w-28 rounded-full border border-accent/10"></div>
+        <div class="relative rounded-[2rem] border border-white bg-white/90 p-6 shadow-card backdrop-blur sm:p-9">
+          <div class="mb-8">
+            <p class="text-xs font-bold uppercase tracking-[.2em] text-accent">Get started</p>
+            <h2 class="mt-3 text-3xl font-extrabold tracking-[-.045em]">Create your account</h2>
+            <p class="mt-2 text-sm leading-6 text-ink/55">Enter your details to get started.</p>
+          </div>
+
+          <% if (errors?.length) { %>
+            <div role="alert" class="mb-6 rounded-2xl border border-red-200 bg-red-50 p-4 text-sm text-red-800">
+              <p class="font-bold">Please check the following:</p>
+              <ul class="mt-2 list-inside list-disc space-y-1">
+                <% errors.forEach((error) => { %>
+                  <li><%= error.msg %></li>
+                <% }) %>
+              </ul>
+            </div>
+          <% } %>
+
+          <form action="/register" method="POST" class="space-y-5">
+            <div class="grid gap-5 sm:grid-cols-2">
+              <div>
+                <label for="firstName" class="mb-2 block text-sm font-semibold text-ink/80">First name</label>
+                <input id="firstName" name="firstName" type="text" autocomplete="given-name" value="<%= formData?.firstName || '' %>" required class="w-full rounded-xl border border-black/10 bg-[#fbfcfa] px-4 py-3 text-sm text-ink outline-none transition placeholder:text-ink/35 hover:border-accent/30 focus:border-accent focus:ring-4 focus:ring-accent/10" placeholder="Alex" />
+              </div>
+              <div>
+                <label for="lastName" class="mb-2 block text-sm font-semibold text-ink/80">Last name</label>
+                <input id="lastName" name="lastName" type="text" autocomplete="family-name" value="<%= formData?.lastName || '' %>" required class="w-full rounded-xl border border-black/10 bg-[#fbfcfa] px-4 py-3 text-sm text-ink outline-none transition placeholder:text-ink/35 hover:border-accent/30 focus:border-accent focus:ring-4 focus:ring-accent/10" placeholder="Morgan" />
+              </div>
+            </div>
+
+            <div>
+              <label for="username" class="mb-2 block text-sm font-semibold text-ink/80">Username</label>
+              <input id="username" name="username" type="text" autocomplete="username" autocapitalize="none" value="<%= formData?.username || '' %>" required minlength="3" class="w-full rounded-xl border border-black/10 bg-[#fbfcfa] px-4 py-3 text-sm text-ink outline-none transition placeholder:text-ink/35 hover:border-accent/30 focus:border-accent focus:ring-4 focus:ring-accent/10" placeholder="Choose a username" />
+              <p class="mt-2 text-xs text-ink/45">Use at least 3 characters.</p>
+            </div>
+
+            <div>
+              <label for="password" class="mb-2 block text-sm font-semibold text-ink/80">Password</label>
+              <input id="password" name="password" type="password" autocomplete="new-password" required minlength="8" class="w-full rounded-xl border border-black/10 bg-[#fbfcfa] px-4 py-3 text-sm text-ink outline-none transition placeholder:text-ink/35 hover:border-accent/30 focus:border-accent focus:ring-4 focus:ring-accent/10" placeholder="Create a password" />
+              <p class="mt-2 text-xs text-ink/45">Use at least 8 characters.</p>
+            </div>
+
+            <button type="submit" class="group inline-flex w-full items-center justify-center gap-3 rounded-full bg-accent px-6 py-4 text-sm font-bold text-white shadow-lg shadow-orange-950/15 transition hover:-translate-y-0.5 hover:bg-[#963a1d] focus:outline-none focus:ring-4 focus:ring-accent/20">
+              Create account <span class="text-lg transition-transform group-hover:translate-x-1" aria-hidden="true">→</span>
+            </button>
+          </form>
+
+          <p class="mt-6 text-center text-xs leading-5 text-ink/45">By creating an account, you agree to use OmniBox responsibly.</p>
+          <p class="mt-5 text-center text-sm text-ink/60">Already have an account? <a href="/login" class="font-bold text-accent hover:underline">Log in</a></p>
+        </div>
+        <p class="mt-6 text-center text-xs text-ink/45"><a href="/" class="transition hover:text-accent">← Back to OmniBox</a></p>
+      </section>
+    </main>
+  </body>
+</html>

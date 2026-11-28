@@ -1,0 +1,26 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --color-accent: #bf4d24;
+  --color-paper: #faf7f2;
+  --color-ink: #202c3b;
+  --color-blue: #294b70;
+  --shadow-card: 0 24px 80px -36px rgba(32, 44, 59, .2);
+}
+
+body {
+  font-family: var(--font-sans);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+}
+
+.grid-dots {
+  background-image: radial-gradient(rgba(41, 75, 112, .16) .8px, transparent .8px);
+  background-size: 17px 17px;
+}

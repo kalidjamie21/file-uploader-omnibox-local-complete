@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#faf7f2" />
+    <meta name="description" content="Files in your OmniBox folder." />
+    <title><%= folder.name %> — OmniBox</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  </head>
+  <body class="min-h-screen bg-paper text-ink antialiased selection:bg-orange-200">
+    <div class="min-h-screen lg:grid lg:grid-cols-[250px_1fr]">
+      <!-- Workspace sidebar -->
+      <aside class="border-b border-black/[.06] bg-white/75 px-5 py-5 lg:flex lg:min-h-screen lg:flex-col lg:border-b-0 lg:border-r lg:px-6 lg:py-7">
+        <a href="/dashboard" class="flex items-center gap-3" aria-label="OmniBox workspace">
+          <span class="grid h-10 w-10 place-items-center rounded-2xl bg-accent text-white shadow-lg shadow-orange-950/15">
+            <svg viewBox="0 0 24 24" fill="none" class="h-6 w-6" aria-hidden="true"><path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5v-9Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m4.5 7.8 7.5 4.4 7.5-4.4M12 12.3V20" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+          </span>
+          <span class="text-xl font-extrabold tracking-tight">OmniBox</span>
+        </a>
+
+        <a href="/dashboard" class="mt-9 flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-ink/65 transition hover:bg-black/[.04] hover:text-ink">
+          <svg viewBox="0 0 24 24" fill="none" class="h-5 w-5" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.7"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.7"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.7"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.7"/></svg>
+          My workspace
+        </a>
+
+        <p class="mb-3 mt-9 px-3 text-[10px] font-bold uppercase tracking-[.18em] text-ink/40">Library</p>
+        <nav class="space-y-1" aria-label="Workspace navigation">
+          <a href="/dashboard#folders" class="flex items-center gap-3 rounded-xl bg-[#f7e9df] px-4 py-3 text-sm font-bold text-accent">
+            <svg viewBox="0 0 24 24" fill="none" class="h-5 w-5" aria-hidden="true"><path d="M3.5 7.5A1.5 1.5 0 0 1 5 6h5l2 2h7a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 19H5a1.5 1.5 0 0 1-1.5-1.5v-10Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M3.5 10h17" stroke="currentColor" stroke-width="1.6"/></svg>
+            Folders
+          </a>
+          <a href="/dashboard#recent-files" class="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-ink/65 transition hover:bg-black/[.04] hover:text-ink">
+            <svg viewBox="0 0 24 24" fill="none" class="h-5 w-5" aria-hidden="true"><path d="M6 3.75h8l4 4v12.5H6a2 2 0 0 1-2-2v-12.5a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M14 4v4h4M8 13h8M8 16.5h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            Recent files
+          </a>
+        </nav>
+
+        <div class="mt-8 rounded-2xl border border-accent/10 bg-[#fcf1e8] p-4 lg:mt-auto">
+          <p class="text-xs font-bold text-accent">Folder</p>
+          <p class="mt-1.5 text-xs leading-5 text-ink/55">Files stored in this folder.</p>
+        </div>
+      </aside>
+
+      <!-- Folder contents -->
+      <main class="min-w-0 px-5 py-6 sm:px-8 lg:px-10 lg:py-9">
+        <header class="flex flex-wrap items-center justify-between gap-4 border-b border-black/[.06] pb-6">
+          <div>
+            <nav aria-label="Breadcrumb" class="mb-2 flex items-center gap-2 text-xs font-medium text-ink/45">
+              <a href="/dashboard" class="transition hover:text-accent">My workspace</a>
+              <span aria-hidden="true">/</span>
+              <span class="text-ink/70">Folder</span>
+            </nav>
+            <h1 class="flex items-center gap-3 text-2xl font-extrabold tracking-[-.04em] sm:text-3xl">
+              <svg viewBox="0 0 24 24" fill="none" class="h-7 w-7 shrink-0 text-accent" aria-hidden="true"><path d="M3.5 7.5A1.5 1.5 0 0 1 5 6h5l2 2h7a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 19H5a1.5 1.5 0 0 1-1.5-1.5v-10Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M3.5 10h17" stroke="currentColor" stroke-width="1.6"/></svg>
+              <span class="break-words"><%= folder.name %></span>
+            </h1>
+            <p class="mt-2 text-sm text-ink/50">Created <%= new Date(folder.createdAt).toLocaleDateString() %></p>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="hidden text-sm font-medium text-ink/65 sm:inline">Hi, <%= currentUser.firstName %></span>
+            <form action="/logout" method="POST">
+              <button type="submit" class="rounded-full border border-black/10 bg-white px-4 py-2.5 text-sm font-semibold text-ink/70 transition hover:border-accent/30 hover:text-accent">Log out</button>
+            </form>
+          </div>
+        </header>
+
+        <section class="mt-7 flex flex-col justify-between gap-5 rounded-[1.75rem] bg-accent px-6 py-6 text-white shadow-xl shadow-orange-950/10 sm:flex-row sm:items-center sm:px-8">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-[.18em] text-orange-100/80">Inside this folder</p>
+            <h2 class="mt-2 text-xl font-extrabold tracking-[-.03em]">Folder contents</h2>
+            <p class="mt-1.5 text-sm text-white/75">Upload a file to this folder.</p>
+          </div>
+          <button type="button" data-open-folder-upload class="inline-flex items-center justify-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-bold text-accent transition hover:-translate-y-0.5 hover:bg-orange-50">
+            <svg viewBox="0 0 24 24" fill="none" class="h-4 w-4" aria-hidden="true"><path d="M12 16V4m0 0L8 8m4-4 4 4M5 14v4.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Upload file
+          </button>
+        </section>
+
+        <!-- Existing files or the folder's empty state -->
+        <section class="mt-9">
+          <div class="flex items-end justify-between gap-4">
+            <div>
+              <h2 class="text-lg font-extrabold tracking-tight">Files</h2>
+              <p class="mt-1 text-sm text-ink/50"><%= folder.files.length %> <%= folder.files.length === 1 ? "file" : "files" %></p>
+            </div>
+          </div>
+
+          <% if (folder.files.length > 0) { %>
+            <div class="mt-4 overflow-hidden rounded-2xl border border-black/[.06] bg-white/75">
+              <div class="hidden grid-cols-[minmax(0,1fr)_150px_100px_110px] gap-4 border-b border-black/[.06] px-5 py-3 text-[10px] font-bold uppercase tracking-[.14em] text-ink/40 sm:grid">
+                <span>Name</span><span>Uploaded</span><span>Size</span><span></span>
+              </div>
+              <div class="divide-y divide-black/[.05]">
+                <% folder.files.forEach((file) => { %>
+                  <article class="grid gap-2 px-5 py-4 sm:grid-cols-[minmax(0,1fr)_150px_100px_110px] sm:items-center sm:gap-4">
+                    <div class="flex min-w-0 items-center gap-3">
+                      <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#e8eef5] text-[#294b70]">
+                        <svg viewBox="0 0 24 24" fill="none" class="h-5 w-5" aria-hidden="true"><path d="M6 3.75h8l4 4v12.5H6a2 2 0 0 1-2-2v-12.5a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M14 4v4h4M8 13h8M8 16.5h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                      </span>
+                      <div class="min-w-0">
+                        <p class="truncate text-sm font-semibold"><%= file.originalName %></p>
+                        <p class="mt-1 truncate text-xs text-ink/45"><%= file.mimeType %></p>
+                      </div>
+                    </div>
+                    <span class="text-xs text-ink/55"><%= new Date(file.createdAt).toLocaleDateString() %></span>
+                    <span class="text-xs text-ink/55"><%= (file.size / (1024 * 1024)).toFixed(2) %> MB</span>
+                    <a href="/files/<%= file.id %>/download" class="inline-flex w-fit items-center gap-1.5 rounded-full px-3 py-2 text-xs font-bold text-accent transition hover:bg-[#f7e9df]" aria-label="Download <%= file.originalName %>">
+                      <svg viewBox="0 0 24 24" fill="none" class="h-4 w-4" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4M5 16v3a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      Download
+                    </a>
+                  </article>
+                <% }) %>
+              </div>
+            </div>
+          <% } else { %>
+            <div class="mt-4 rounded-2xl border border-dashed border-black/10 bg-white/55 px-6 py-12 text-center">
+              <span class="mx-auto grid h-12 w-12 place-items-center rounded-2xl bg-[#e8eef5] text-[#294b70]">
+                <svg viewBox="0 0 24 24" fill="none" class="h-6 w-6" aria-hidden="true"><path d="M6 3.75h8l4 4v12.5H6a2 2 0 0 1-2-2v-12.5a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M14 4v4h4M8 13h8M8 16.5h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              </span>
+              <p class="mt-4 text-sm font-bold">No files in this folder yet</p>
+              <p class="mt-1 text-sm text-ink/50">There are no files here yet.</p>
+              <button type="button" data-open-folder-upload class="mt-5 rounded-full bg-accent px-5 py-3 text-sm font-bold text-white transition hover:bg-[#963a1d]">Choose a file</button>
+            </div>
+          <% } %>
+        </section>
+      </main>
+    </div>
+
+    <!-- Upload form for this folder. The folder-specific endpoint will be wired with upload handling. -->
+    <dialog id="folder-upload-modal" aria-labelledby="folder-upload-title" class="m-auto w-[calc(100%-2rem)] max-w-lg rounded-[1.75rem] border border-white bg-paper p-0 text-ink shadow-2xl backdrop:bg-ink/45 backdrop:backdrop-blur-sm">
+      <div class="flex items-start justify-between border-b border-black/[.06] px-6 py-5 sm:px-7">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-[.18em] text-accent"><%= folder.name %></p>
+          <h2 id="folder-upload-title" class="mt-1 text-xl font-extrabold tracking-tight">Upload a file</h2>
+        </div>
+        <button type="button" data-close-folder-upload aria-label="Close upload dialog" class="grid h-9 w-9 place-items-center rounded-full text-lg text-ink/50 transition hover:bg-black/5 hover:text-ink">×</button>
+      </div>
+      <form action="/folders/<%= folder.id %>/files" method="POST" enctype="multipart/form-data" class="space-y-5 p-6 sm:p-7">
+        <label for="folder-file" class="group flex cursor-pointer flex-col items-center rounded-2xl border border-dashed border-accent/30 bg-white/70 px-5 py-9 text-center transition hover:border-accent/60 hover:bg-white">
+          <span class="grid h-12 w-12 place-items-center rounded-2xl bg-[#f7e9df] text-accent transition group-hover:scale-105">
+            <svg viewBox="0 0 24 24" fill="none" class="h-6 w-6" aria-hidden="true"><path d="M12 16V4m0 0L8 8m4-4 4 4M5 14v4.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <span class="mt-4 text-sm font-bold">Choose a file to upload</span>
+          <span class="mt-1 text-xs text-ink/50">The file will be added to this folder</span>
+          <input id="folder-file" name="file" type="file" required class="sr-only" />
+        </label>
+        <p id="folder-selected-file" aria-live="polite" class="min-h-5 break-all text-center text-xs text-ink/60">No file selected</p>
+        <div class="flex flex-col-reverse gap-3 border-t border-black/[.06] pt-5 sm:flex-row sm:justify-end">
+          <button type="button" data-close-folder-upload class="rounded-full border border-black/10 bg-white px-5 py-3 text-sm font-semibold text-ink/70 transition hover:bg-black/[.03]">Cancel</button>
+          <button type="submit" class="rounded-full bg-accent px-6 py-3 text-sm font-bold text-white transition hover:bg-[#963a1d]">Upload file</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script>
+      const folderUploadDialog = document.querySelector("#folder-upload-modal");
+      const folderFileInput = document.querySelector("#folder-file");
+      const folderSelectedFile = document.querySelector("#folder-selected-file");
+
+      document.querySelectorAll("[data-open-folder-upload]").forEach((button) => {
+        button.addEventListener("click", () => folderUploadDialog.showModal());
+      });
+      document.querySelectorAll("[data-close-folder-upload]").forEach((button) => {
+        button.addEventListener("click", () => folderUploadDialog.close());
+      });
+      folderUploadDialog.addEventListener("click", (event) => {
+        if (event.target === folderUploadDialog) folderUploadDialog.close();
+      });
+      folderFileInput.addEventListener("change", () => {
+        folderSelectedFile.textContent = folderFileInput.files[0]?.name || "No file selected";
+      });
+    </script>
+  </body>
+</html>
