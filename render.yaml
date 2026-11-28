@@ -4,8 +4,8 @@ services:
     runtime: node
     plan: free
     region: oregon
-    buildCommand: npm ci --include=dev && npx prisma generate --config prisma7.config.ts && npm run build:css && npx prisma migrate deploy --config prisma7.config.ts
-    startCommand: npm start
+    buildCommand: npm ci --include=dev && npx prisma generate --config prisma7.config.ts && npm run build:css
+    startCommand: npx prisma migrate deploy --config prisma7.config.ts && npm start
     envVars:
       - key: NODE_ENV
         value: production
