@@ -91,12 +91,12 @@
 
           <% if (folder.files.length > 0) { %>
             <div class="mt-4 overflow-hidden rounded-2xl border border-black/[.06] bg-white/75">
-              <div class="hidden grid-cols-[minmax(0,1fr)_150px_100px_110px] gap-4 border-b border-black/[.06] px-5 py-3 text-[10px] font-bold uppercase tracking-[.14em] text-ink/40 sm:grid">
+              <div class="hidden grid-cols-[minmax(0,1fr)_150px_100px_190px] gap-4 border-b border-black/[.06] px-5 py-3 text-[10px] font-bold uppercase tracking-[.14em] text-ink/40 sm:grid">
                 <span>Name</span><span>Uploaded</span><span>Size</span><span></span>
               </div>
               <div class="divide-y divide-black/[.05]">
                 <% folder.files.forEach((file) => { %>
-                  <article class="grid gap-2 px-5 py-4 sm:grid-cols-[minmax(0,1fr)_150px_100px_110px] sm:items-center sm:gap-4">
+                  <article class="grid gap-2 px-5 py-4 sm:grid-cols-[minmax(0,1fr)_150px_100px_190px] sm:items-center sm:gap-4">
                     <div class="flex min-w-0 items-center gap-3">
                       <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#e8eef5] text-[#294b70]">
                         <svg viewBox="0 0 24 24" fill="none" class="h-5 w-5" aria-hidden="true"><path d="M6 3.75h8l4 4v12.5H6a2 2 0 0 1-2-2v-12.5a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M14 4v4h4M8 13h8M8 16.5h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
@@ -108,10 +108,15 @@
                     </div>
                     <span class="text-xs text-ink/55"><%= new Date(file.createdAt).toLocaleDateString() %></span>
                     <span class="text-xs text-ink/55"><%= (file.size / (1024 * 1024)).toFixed(2) %> MB</span>
-                    <a href="/files/<%= file.id %>/download" class="inline-flex w-fit items-center gap-1.5 rounded-full px-3 py-2 text-xs font-bold text-accent transition hover:bg-[#f7e9df]" aria-label="Download <%= file.originalName %>">
-                      <svg viewBox="0 0 24 24" fill="none" class="h-4 w-4" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4M5 16v3a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                      Download
-                    </a>
+                    <div class="flex flex-wrap items-center gap-1">
+                      <a href="/files/<%= file.id %>/download" class="inline-flex w-fit items-center gap-1.5 rounded-full px-3 py-2 text-xs font-bold text-accent transition hover:bg-[#f7e9df]" aria-label="Download <%= file.originalName %>">
+                        <svg viewBox="0 0 24 24" fill="none" class="h-4 w-4" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4M5 16v3a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        Download
+                      </a>
+                      <form action="/folders/<%= folder.id %>/files/<%= file.id %>/delete" method="POST" onsubmit="return confirm('Delete this file permanently?')">
+                        <button type="submit" class="rounded-full px-3 py-2 text-xs font-bold text-red-600 transition hover:bg-red-50" aria-label="Delete <%= file.originalName %>">Delete</button>
+                      </form>
+                    </div>
                   </article>
                 <% }) %>
               </div>

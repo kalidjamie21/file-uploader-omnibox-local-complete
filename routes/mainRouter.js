@@ -92,6 +92,12 @@ router.post(
 // GET / download an owned file
 router.get("/files/:id/download", requireAuthentication, mainController.downloadFile);
 
+// POST / delete an owned file from Recent files
+router.post("/files/:id/delete", requireAuthentication, mainController.deleteFilePost);
+
+// POST / delete an owned file from its folder
+router.post("/folders/:folderId/files/:id/delete", requireAuthentication, mainController.deleteFilePost);
+
 // POST / create Folder
 router.post("/folders", requireAuthentication, mainController.createFolderPost);
 

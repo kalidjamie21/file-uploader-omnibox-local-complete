@@ -1,4 +1,4 @@
-import { createFile, createFolder, createFolderShare, deleteFolderFromDB, getFileByIdAndOwner, getFoldersFromDB, getRecentFilesByOwner, getValidFolderShare, insertNewUser, renameFolder, getFolderWithFiles } from "../models/queries.js";
+import { createFile, createFolder, createFolderShare, deleteFileFromDB, deleteFolderFromDB, getFileByIdAndOwner, getFoldersFromDB, getRecentFilesByOwner, getValidFolderShare, insertNewUser, renameFolder, getFolderWithFiles } from "../models/queries.js";
 import bcrypt from "bcrypt";
 import { validationResult } from "express-validator";
 import {
@@ -174,6 +174,39 @@ async function downloadFile(req, res, next) {
 
     const signedUrl = await createSignedDownloadUrl(file.storageKey, file.originalName);
     return res.redirect(signedUrl);
+  } catch (error) {
+    return next(error);
+  }
+}
+
+// Delete only a file owned by the signed-in user, including its Supabase object.
+async function deleteFilePost(req, res, next) {
+  const fileId = Number(req.params.id);
+  const folderId = req.params.folderId === undefined ? null : Number(req.params.folderId);
+
+  if (!Number.isInteger(fileId) || fileId <= 0) {
+    return res.status(400).send("Invalid file ID.");
+  }
+
+  if (folderId !== null && (!Number.isInteger(folderId) || folderId <= 0)) {
+    return res.status(400).send("Invalid folder ID.");
+  }
+
+  try {
+    const file = await getFileByIdAndOwner(fileId, req.user.id);
+
+    if (!file || (folderId !== null && file.folderId !== folderId)) {
+      return res.status(404).send("File not found.");
+    }
+
+    await removeStoredFile(file.storageKey);
+    const result = await deleteFileFromDB(file.id, req.user.id);
+
+    if (result.count === 0) {
+      return res.status(404).send("File not found.");
+    }
+
+    return res.redirect(folderId === null ? "/dashboard" : `/folders/${folderId}`);
   } catch (error) {
     return next(error);
   }
@@ -382,6 +415,7 @@ export default {
     uploadFilePost,
     uploadFileToFolderPost,
     downloadFile,
+    deleteFilePost,
     createFolderPost,
     getFoldersByOwner,
     createFolderSharePost,

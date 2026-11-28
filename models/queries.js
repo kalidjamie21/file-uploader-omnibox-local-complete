@@ -92,6 +92,15 @@ async function getFileByIdAndOwner(fileId, ownerId) {
   });
 }
 
+async function deleteFileFromDB(fileId, ownerId) {
+  return prisma.file.deleteMany({
+    where: {
+      id: fileId,
+      ownerId,
+    },
+  });
+}
+
 async function getRecentFilesByOwner(ownerId, limit = 8) {
   return prisma.file.findMany({
     where: { ownerId },
@@ -175,6 +184,7 @@ export { insertNewUser,
          getFolderWithFiles,
          createFile,
          getFileByIdAndOwner,
+         deleteFileFromDB,
          getRecentFilesByOwner,
          createFolderShare,
          getValidFolderShare,

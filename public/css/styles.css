@@ -601,8 +601,14 @@
   .grid-cols-\[minmax\(0\,1fr\)_130px_100px_100px_105px\] {
     grid-template-columns: minmax(0,1fr) 130px 100px 100px 105px;
   }
+  .grid-cols-\[minmax\(0\,1fr\)_130px_100px_100px_180px\] {
+    grid-template-columns: minmax(0,1fr) 130px 100px 100px 180px;
+  }
   .grid-cols-\[minmax\(0\,1fr\)_150px_100px_110px\] {
     grid-template-columns: minmax(0,1fr) 150px 100px 110px;
+  }
+  .grid-cols-\[minmax\(0\,1fr\)_150px_100px_190px\] {
+    grid-template-columns: minmax(0,1fr) 150px 100px 190px;
   }
   .flex-col {
     flex-direction: column;
@@ -1638,8 +1644,14 @@
     .sm\:grid-cols-\[minmax\(0\,1fr\)_130px_100px_100px_105px\] {
       grid-template-columns: minmax(0,1fr) 130px 100px 100px 105px;
     }
+    .sm\:grid-cols-\[minmax\(0\,1fr\)_130px_100px_100px_180px\] {
+      grid-template-columns: minmax(0,1fr) 130px 100px 100px 180px;
+    }
     .sm\:grid-cols-\[minmax\(0\,1fr\)_150px_100px_110px\] {
       grid-template-columns: minmax(0,1fr) 150px 100px 110px;
+    }
+    .sm\:grid-cols-\[minmax\(0\,1fr\)_150px_100px_190px\] {
+      grid-template-columns: minmax(0,1fr) 150px 100px 190px;
     }
     .sm\:flex-row {
       flex-direction: row;
