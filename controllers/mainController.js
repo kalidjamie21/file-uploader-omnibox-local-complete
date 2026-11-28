@@ -72,7 +72,11 @@ function logOut(req, res, next) {
 
 // login form view
 function loginFormGet(req, res) {
-  res.render("login-form");
+  const errorMessage =
+    req.query.error === "invalid-credentials"
+      ? "Username or password is incorrect."
+      : undefined;
+  res.render("login-form", { errorMessage });
 }
 
 // file upload feature

@@ -69,8 +69,7 @@ router.post(
   "/login",
   passport.authenticate("local", {
     successRedirect: "/dashboard",
-    failureRedirect: "/login",
-    failureMessage: true,
+    failureRedirect: "/login?error=invalid-credentials",
   })
 );
 
