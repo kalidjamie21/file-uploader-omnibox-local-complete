@@ -1,8 +1,11 @@
 import { createFile, createFolder, createFolderShare, deleteFolderFromDB, getFileByIdAndOwner, getFoldersFromDB, getRecentFilesByOwner, getValidFolderShare, insertNewUser, renameFolder, getFolderWithFiles } from "../models/queries.js";
 import bcrypt from "bcrypt";
 import { validationResult } from "express-validator";
-import { unlink } from "node:fs/promises";
-import path from "node:path";
+import {
+  createSignedDownloadUrl,
+  removeStoredFile,
+  uploadFileToStorage,
+} from "../lib/supabaseStorage.js";
 
 // show homepage
 async function showHome(req, res) {
@@ -78,11 +81,14 @@ async function uploadFilePost(req, res, next) {
     return res.status(400).send("Please choose a file to upload.");
   }
 
+  let storedFile;
   try {
+    storedFile = await uploadFileToStorage(req.file, req.user.id);
     await createFile({
       name: req.file.originalname,
       originalName: req.file.originalname,
-      storageKey: req.file.filename,
+      storageKey: storedFile.storageKey,
+      fileUrl: storedFile.fileUrl,
       mimeType: req.file.mimetype,
       size: req.file.size,
       ownerId: req.user.id,
@@ -91,7 +97,11 @@ async function uploadFilePost(req, res, next) {
 
     return res.redirect("/dashboard");
   } catch (error) {
-    await unlink(req.file.path).catch(() => {});
+    if (storedFile) {
+      await removeStoredFile(storedFile.storageKey).catch((cleanupError) => {
+        console.error("Could not remove an untracked Supabase upload:", cleanupError);
+      });
+    }
     return next(error);
   }
 }
@@ -101,7 +111,6 @@ async function uploadFileToFolderPost(req, res, next) {
   const folderId = Number(req.params.id);
 
   if (!Number.isInteger(folderId) || folderId <= 0) {
-    if (req.file) await unlink(req.file.path).catch(() => {});
     return res.status(400).send("Invalid folder ID.");
   }
 
@@ -109,18 +118,20 @@ async function uploadFileToFolderPost(req, res, next) {
     return res.status(400).send("Please choose a file to upload.");
   }
 
+  let storedFile;
   try {
     const folder = await getFolderWithFiles(folderId, req.user.id);
 
     if (!folder) {
-      await unlink(req.file.path).catch(() => {});
       return res.status(404).send("Folder not found.");
     }
 
+    storedFile = await uploadFileToStorage(req.file, req.user.id);
     await createFile({
       name: req.file.originalname,
       originalName: req.file.originalname,
-      storageKey: req.file.filename,
+      storageKey: storedFile.storageKey,
+      fileUrl: storedFile.fileUrl,
       mimeType: req.file.mimetype,
       size: req.file.size,
       ownerId: req.user.id,
@@ -129,7 +140,11 @@ async function uploadFileToFolderPost(req, res, next) {
 
     return res.redirect(`/folders/${folderId}`);
   } catch (error) {
-    await unlink(req.file.path).catch(() => {});
+    if (storedFile) {
+      await removeStoredFile(storedFile.storageKey).catch((cleanupError) => {
+        console.error("Could not remove an untracked Supabase upload:", cleanupError);
+      });
+    }
     return next(error);
   }
 }
@@ -149,10 +164,12 @@ async function downloadFile(req, res, next) {
       return res.status(404).send("File not found.");
     }
 
-    const filePath = path.resolve(process.cwd(), "uploads", file.storageKey);
-    return res.download(filePath, file.originalName, (error) => {
-      if (error && !res.headersSent) return next(error);
-    });
+    if (!file.fileUrl) {
+      return res.status(410).send("This file was uploaded before cloud storage was configured.");
+    }
+
+    const signedUrl = await createSignedDownloadUrl(file.storageKey, file.originalName);
+    return res.redirect(signedUrl);
   } catch (error) {
     return next(error);
   }
@@ -269,10 +286,12 @@ async function downloadSharedFile(req, res, next) {
     const file = findFile(share.folder);
     if (!file) return res.status(404).send("File not found in this shared folder.");
 
-    const filePath = path.resolve(process.cwd(), "uploads", file.storageKey);
-    return res.download(filePath, file.originalName, (error) => {
-      if (error && !res.headersSent) return next(error);
-    });
+    if (!file.fileUrl) {
+      return res.status(410).send("This file was uploaded before cloud storage was configured.");
+    }
+
+    const signedUrl = await createSignedDownloadUrl(file.storageKey, file.originalName);
+    return res.redirect(signedUrl);
   } catch (error) {
     return next(error);
   }

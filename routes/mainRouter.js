@@ -5,7 +5,7 @@ import passport from "passport";
 import multer from "multer";
 
 const upload = multer({
-  dest: "uploads/",
+  storage: multer.memoryStorage(),
   limits: { fileSize: 20 * 1024 * 1024 }, // 20 MB maximum
 });
 

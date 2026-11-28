@@ -68,12 +68,13 @@ async function getFolderWithFiles(folderId, ownerId) {
   });
 }
 
-async function createFile({ name, originalName, storageKey, mimeType, size, ownerId, folderId }) {
+async function createFile({ name, originalName, storageKey, fileUrl, mimeType, size, ownerId, folderId }) {
   return prisma.file.create({
     data: {
       name,
       originalName,
       storageKey,
+      fileUrl,
       mimeType,
       size,
       ownerId,
